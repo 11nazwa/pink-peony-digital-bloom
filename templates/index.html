@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07030a">
+    <meta name="description" content="Animasi digital bunga peony pink dengan efek cahaya dan partikel interaktif.">
+
+    <title>Pink Peony Digital Bloom</title>
+
+    <link
+        rel="preload"
+        href="{{ url_for('static', filename='assets/fonts/pinyon-script.woff2') }}"
+        as="font"
+        type="font/woff2"
+        crossorigin
+    >
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <canvas
+        id="stage"
+        role="img"
+        aria-label="Animasi bunga peony pink dengan efek cahaya digital"
+    ></canvas>
+
+    <nav id="controls" aria-label="Kontrol animasi">
+        <div class="row">
+            <button id="restart" type="button">Restart Bloom</button>
+            <button id="toggle" type="button" aria-pressed="false">Pause</button>
+            <button id="fs" type="button">Fullscreen</button>
+        </div>
+
+        <div class="row">
+            <label>
+                Glow
+                <input id="glow" type="range" min="0.2" max="1.6" step="0.05" value="0.8">
+            </label>
+
+            <label>
+                Speed
+                <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1">
+            </label>
+        </div>
+    </nav>
+
+    <footer class="credit">J</footer>
+
+    <noscript>
+        <p class="fallback">Aktifkan JavaScript untuk melihat animasi bunga.</p>
+    </noscript>
+
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
